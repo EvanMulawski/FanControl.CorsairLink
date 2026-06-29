@@ -4,6 +4,7 @@ using FanControl.Plugins;
 using global::CorsairLink;
 using global::CorsairLink.Synchronization;
 using Microsoft.Win32;
+using System.Collections.Concurrent;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Timers;
@@ -31,6 +32,11 @@ public sealed class CorsairLinkPlugin : IPlugin
     private const int DIALOG_MESSAGE_REFRESH_SKIPS_DETECTED_COUNT = 10;
     private const int ERROR_CHECK_TICK_COUNT = 30;
 
+    // After waking from sleep, the USB stack and device firmware need a moment
+    // to come back. Wait before resuming polling, then reconnect the devices.
+    private const int RESUME_SETTLE_MS = 15000;
+    private const int RESUME_RECONNECT_TIMEOUT_MS = 5000;
+
     private readonly IDeviceGuardManager _deviceGuardManager;
     private readonly ILogger _logger;
     private readonly Timer _timer;
@@ -40,6 +46,7 @@ public sealed class CorsairLinkPlugin : IPlugin
     private readonly string _pluginVersion;
 
     private IReadOnlyCollection<IDevice> _devices = new List<IDevice>(0);
+    private readonly ConcurrentDictionary<string, byte> _devicesWithReportedError = new();
     private CancellationTokenSource _refreshCts = new();
     private int _errorLogCount = 0;
     private int _errorLogCountFlag = 1;
@@ -210,6 +217,7 @@ public sealed class CorsairLinkPlugin : IPlugin
                         try
                         {
                             device.Refresh(cancellationToken);
+                            _devicesWithReportedError.TryRemove(device.UniqueId, out _);
                         }
                         catch (Exception ex)
                         {
@@ -218,7 +226,20 @@ public sealed class CorsairLinkPlugin : IPlugin
                                 return;
                             }
 
-                            _logger.Error(device.Name, $"An error occurred refreshing device '{device.Name}' ({device.UniqueId})", ex);
+                            var message = $"An error occurred refreshing device '{device.Name}' ({device.UniqueId})";
+
+                            // Only raise a (dialog-triggering) error on the first failure of an
+                            // outage. Subsequent consecutive failures are logged as warnings so a
+                            // device that's unresponsive after sleep doesn't spam errors and pop
+                            // the error dialog. The error state is cleared on the next successful refresh.
+                            if (_devicesWithReportedError.TryAdd(device.UniqueId, 0))
+                            {
+                                _logger.Error(device.Name, message, ex);
+                            }
+                            else
+                            {
+                                _logger.Warning(device.Name, message, ex);
+                            }
                         }
                     }, cancellationToken);
 
@@ -333,7 +354,80 @@ public sealed class CorsairLinkPlugin : IPlugin
         }
         else if (powerMode == PowerModes.Resume)
         {
+            // Don't resume polling immediately - the device often isn't ready yet
+            // and would just time out repeatedly. Wait, reconnect, then re-enable.
+            _ = Task.Run(ResumeAsync);
+        }
+    }
+
+    private async Task ResumeAsync()
+    {
+        bool semaphoreAcquired = false;
+
+        try
+        {
+            await Task.Delay(RESUME_SETTLE_MS).ConfigureAwait(false);
+
+            if (!IsInitialized)
+            {
+                return;
+            }
+
+            // Refreshes are still gated by _isSystemSuspending here, but take the
+            // refresh semaphore too in case a refresh from before suspend is still
+            // winding down, so we don't touch the device concurrently.
+            semaphoreAcquired = await _refreshSemaphore.WaitAsync(RESUME_RECONNECT_TIMEOUT_MS).ConfigureAwait(false);
+
+            // The token was cancelled on suspend; give refreshes a fresh one.
+            _refreshCts = new CancellationTokenSource();
+
+            if (semaphoreAcquired)
+            {
+                ReconnectDevices();
+            }
+            else
+            {
+                _logger.Warning(LOGGER_CATEGORY_PLUGIN, "Resume reconnect skipped - refresh busy. Devices will recover on the next refresh cycle.");
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.Warning(LOGGER_CATEGORY_PLUGIN, "An error occurred handling system resume.", ex);
+        }
+        finally
+        {
+            if (semaphoreAcquired)
+            {
+                _refreshSemaphore.Release();
+            }
+
             _isSystemSuspending = false;
+            _logger.Flush();
+        }
+    }
+
+    private void ReconnectDevices()
+    {
+        foreach (var device in _devices)
+        {
+            try
+            {
+                device.Disconnect();
+
+                if (device.Connect(_refreshCts.Token))
+                {
+                    _devicesWithReportedError.TryRemove(device.UniqueId, out _);
+                    _logger.Info(LOGGER_CATEGORY_DEVICE_INIT, $"Device '{device.Name}' ({device.UniqueId}) reconnected after resume.");
+                }
+                else
+                {
+                    _logger.Warning(LOGGER_CATEGORY_DEVICE_INIT, $"Device '{device.Name}' ({device.UniqueId}) failed to reconnect after resume. Will retry on the next refresh cycle.");
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.Warning(LOGGER_CATEGORY_DEVICE_INIT, $"An error occurred reconnecting device '{device.Name}' ({device.UniqueId}) after resume.", ex);
+            }
         }
     }
 
