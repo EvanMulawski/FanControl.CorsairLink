@@ -29,6 +29,9 @@ public static class HidDeviceManager
         _ = RgbColor.TryParse(directLightingDefaultColorValue, out var directLightingDefaultColor);
         var directLightingDefaultBrightnessValue = Utils.GetEnvironmentInt32("FANCONTROL_CORSAIRLINK_DIRECT_LIGHTING_DEFAULT_BRIGHTNESS");
         var directLightingDisableAfterReset = Utils.GetEnvironmentFlag("FANCONTROL_CORSAIRLINK_DIRECT_LIGHTING_DISABLE_AFTER_RESET");
+        var iCueLinkLightingEnabled = Utils.GetEnvironmentFlag("FANCONTROL_CORSAIRLINK_ICUELINK_LIGHTING");
+        var iCueLinkLightingBrightness = Utils.GetEnvironmentInt32("FANCONTROL_CORSAIRLINK_ICUELINK_LIGHTING_BRIGHTNESS");
+        var iCueLinkLightingCycleSeconds = Utils.GetEnvironmentInt32("FANCONTROL_CORSAIRLINK_ICUELINK_LIGHTING_CYCLE_SECONDS");
 
         var collection = new List<IDevice>();
 
@@ -39,6 +42,9 @@ public static class HidDeviceManager
             .Select(x => new ICueLinkHubDevice(new HidSharpDeviceProxy(x), deviceGuardManager, new ICueLinkHubDeviceOptions
             {
                 MinimumPumpPower = globalMinimumPumpPowerValue,
+                LightingEnabled = iCueLinkLightingEnabled,
+                LightingBrightness = iCueLinkLightingBrightness,
+                LightingCycleSeconds = iCueLinkLightingCycleSeconds,
             }, logger)));
 
         collection.AddRange(supportedDevices.InDeviceDriverGroup(HardwareIds.DeviceDriverGroups.CommanderCore)

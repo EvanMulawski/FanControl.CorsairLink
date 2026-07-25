@@ -30,6 +30,24 @@ public static class LinkHubDataWriter
         return data;
     }
 
+    public static byte[] CreateColorData(IReadOnlyList<RgbColor> colors)
+    {
+        // flat buffer of RGB triplets, one per LED, in channel order;
+        // the hub distributes them to connected devices sequentially
+
+        var data = new byte[colors.Count * 3];
+
+        for (var i = 0; i < colors.Count; i++)
+        {
+            var offset = i * 3;
+            data[offset] = colors[i].R;
+            data[offset + 1] = colors[i].G;
+            data[offset + 2] = colors[i].B;
+        }
+
+        return data;
+    }
+
     public static byte[] CreateWriteData(ReadOnlySpan<byte> dataType, ReadOnlySpan<byte> data)
     {
         const int HEADER_LENGTH = 4;
