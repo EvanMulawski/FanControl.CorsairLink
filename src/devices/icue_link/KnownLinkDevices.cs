@@ -37,6 +37,7 @@ public static class KnownLinkDevices
         _devices.Add(new KnownLinkDevice(LinkDeviceModel.PsuHxiShiftSeries, 0x00, "HXi SHIFT PSU", LinkDeviceFlags.All)); // 1000
         _devices.Add(new KnownLinkDevice(LinkDeviceModel.PsuHxiShiftSeries, 0x01, "HXi SHIFT PSU", LinkDeviceFlags.All)); // 1200 ?
         _devices.Add(new KnownLinkDevice(LinkDeviceModel.PsuHxiShiftSeries, 0x02, "HXi SHIFT PSU", LinkDeviceFlags.All)); // 1500 ?
+        _devices.Add(new KnownLinkDevice(LinkDeviceModel.GenericLcdModule, 0x08, "Generic LCD Module", LinkDeviceFlags.All)); // 5" LCD Module
 
         _deviceLookup = InitializeDeviceLookup();
     }

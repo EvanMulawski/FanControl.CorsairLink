@@ -39,6 +39,7 @@ public enum LinkDeviceModel : byte
     FanRxSeries = 0x13,
     PumpXd6Series = 0x19,
     CommanderDuoSeries = 0x1b,
+    GenericLcdModule = 0x1a,
 }
 
 [Flags]
