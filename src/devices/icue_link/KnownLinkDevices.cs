@@ -37,6 +37,8 @@ public static class KnownLinkDevices
         _devices.Add(new KnownLinkDevice(LinkDeviceModel.PsuHxiShiftSeries, 0x00, "HXi SHIFT PSU", LinkDeviceFlags.All)); // 1000
         _devices.Add(new KnownLinkDevice(LinkDeviceModel.PsuHxiShiftSeries, 0x01, "HXi SHIFT PSU", LinkDeviceFlags.All)); // 1200 ?
         _devices.Add(new KnownLinkDevice(LinkDeviceModel.PsuHxiShiftSeries, 0x02, "HXi SHIFT PSU", LinkDeviceFlags.All)); // 1500 ?
+        _devices.Add(new KnownLinkDevice(LinkDeviceModel.LiquidCoolerTitan2Series, 0x00, "TITAN II RX Unified Fans", LinkDeviceFlags.All)); // model/color tbd
+        _devices.Add(new KnownLinkDevice(LinkDeviceModel.LiquidCoolerTitan2Series, 0x01, "TITAN II RX AIO", LinkDeviceFlags.All)); // model/color tbd
 
         _deviceLookup = InitializeDeviceLookup();
     }

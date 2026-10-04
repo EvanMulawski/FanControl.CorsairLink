@@ -19,7 +19,8 @@ public sealed class KnownLinkDevice
         Model == LinkDeviceModel.LiquidCoolerHSeries ||
         Model == LinkDeviceModel.LiquidCoolerTitanSeries ||
         Model == LinkDeviceModel.PumpXd5Series ||
-        Model == LinkDeviceModel.PumpXd6Series;
+        Model == LinkDeviceModel.PumpXd6Series ||
+        (Model == LinkDeviceModel.LiquidCoolerTitan2Series && Variant == 0x01);
 }
 
 public enum LinkDeviceModel : byte
@@ -38,6 +39,7 @@ public enum LinkDeviceModel : byte
     LiquidCoolerTitanSeries = 0x11,
     FanRxSeries = 0x13,
     PumpXd6Series = 0x19,
+    LiquidCoolerTitan2Series = 0x1a,
     CommanderDuoSeries = 0x1b,
 }
 
