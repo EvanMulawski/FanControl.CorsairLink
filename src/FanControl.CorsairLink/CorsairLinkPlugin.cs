@@ -12,7 +12,7 @@ public sealed class CorsairLinkPlugin : IPlugin
 {
 #if NETFRAMEWORK
     private const string PLUGIN_NET_TARGET_FRAMEWORK = "NETFX";
-#elif NET8_0_OR_GREATER
+#elif NET10_0_OR_GREATER
     private const string PLUGIN_NET_TARGET_FRAMEWORK = "NET";
 #else
     private const string PLUGIN_NET_TARGET_FRAMEWORK = "UNKNOWN";
@@ -38,6 +38,7 @@ public sealed class CorsairLinkPlugin : IPlugin
     private readonly ExclusiveMonitor _errorDialogDispatcher = new();
     private readonly bool _errorNotificationsDisabled;
     private readonly string _pluginVersion;
+    private readonly IPluginDialog? _pluginDialog;
 
     private IReadOnlyCollection<IDevice> _devices = new List<IDevice>(0);
     private CancellationTokenSource _refreshCts = new();
@@ -50,8 +51,11 @@ public sealed class CorsairLinkPlugin : IPlugin
 
     public string Name => "CorsairLink";
 
-    public CorsairLinkPlugin()
-        : this(new CorsairLinkPluginLogger())
+    // Fan Control injects its plugin services through the constructor. IPluginDialog shows messages
+    // in the Fan Control UI, which also works when the plugin is hosted by the Fan Control background
+    // service (no interactive desktop available for a Win32 MessageBox there).
+    public CorsairLinkPlugin(IPluginDialog pluginDialog)
+        : this(new CorsairLinkPluginLogger(), pluginDialog)
     {
         if (_logger is CorsairLinkPluginLogger corsairLinkPluginLogger)
         {
@@ -59,9 +63,10 @@ public sealed class CorsairLinkPlugin : IPlugin
         }
     }
 
-    public CorsairLinkPlugin(ILogger logger)
+    internal CorsairLinkPlugin(ILogger logger, IPluginDialog? pluginDialog = null)
     {
         _logger = logger;
+        _pluginDialog = pluginDialog;
         _pluginVersion = GetVersion();
         _errorNotificationsDisabled = Utils.GetEnvironmentFlag("FANCONTROL_CORSAIRLINK_ERROR_NOTIFICATIONS_DISABLED");
         _errorDialogDispatcher.TaskCompleted += OnErrorDialogAcknowledged;
@@ -140,6 +145,22 @@ public sealed class CorsairLinkPlugin : IPlugin
 
     private void ShowErrorDialog(string message)
     {
+        if (_pluginDialog is { } pluginDialog)
+        {
+            _errorDialogDispatcher.WaitNonBlocking(() =>
+            {
+                try
+                {
+                    pluginDialog.ShowMessageDialog("CorsairLink Error\n\n" + message).GetAwaiter().GetResult();
+                }
+                catch (Exception ex)
+                {
+                    _logger.Warning(LOGGER_CATEGORY_PLUGIN, "Failed to show error dialog.", ex);
+                }
+            });
+            return;
+        }
+
         _errorDialogDispatcher.WaitNonBlocking(
             () => _ = NativeMethods.MessageBox(
                 IntPtr.Zero,
