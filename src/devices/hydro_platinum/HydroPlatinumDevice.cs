@@ -229,7 +229,7 @@ public class HydroPlatinumDevice : DeviceBase
         }
         catch (Exception ex)
         {
-            throw CreateCommandException("Communication failure.", ex, writeBuf);
+            throw CreateCommandException("Write failure.", ex, writeBuf);
         }
     }
 
@@ -239,19 +239,30 @@ public class HydroPlatinumDevice : DeviceBase
         var readBufData = readBuf.AsSpan(1);
         var writeBufData = _dataWriter.CreateCommandPacket(command, _sequenceCounter.Next(), data);
         var writeBuf = _dataWriter.CreateHidPacket(writeBufData);
-        byte readCrcByte, readBufCrcResult;
 
         try
         {
-            WriteAndRead(writeBuf, readBuf);
-            readCrcByte = _dataReader.GetChecksumByte(readBufData);
-            readBufCrcResult = _dataReader.CalculateChecksumByte(readBufData);
+            Write(writeBuf);
+        }
+        catch (Exception ex)
+        {
+            // nothing can be read if the write failed, so this counts as a read failure for rebooting the device
+            _rebootManager.NotifyReadFailure();
+            throw CreateCommandException("Write failure.", ex, writeBuf);
+        }
+
+        try
+        {
+            Read(readBuf);
         }
         catch (Exception ex)
         {
             _rebootManager.NotifyReadFailure();
-            throw CreateCommandException("Communication failure.", ex, writeBuf, readBuf);
+            throw CreateCommandException("Read failure.", ex, writeBuf, readBuf);
         }
+
+        var readCrcByte = _dataReader.GetChecksumByte(readBufData);
+        var readBufCrcResult = _dataReader.CalculateChecksumByte(readBufData);
 
         if (readCrcByte != readBufCrcResult)
         {
@@ -283,9 +294,8 @@ public class HydroPlatinumDevice : DeviceBase
         return exception;
     }
 
-    private void WriteAndRead(byte[] writeBuffer, byte[] readBuffer)
+    private void Read(byte[] readBuffer)
     {
-        Write(writeBuffer);
         _device.Read(readBuffer);
 
         if (CanLogDebug)
@@ -317,6 +327,7 @@ public class HydroPlatinumDevice : DeviceBase
         catch
         {
             useDelay = false;
+            throw;
         }
         finally
         {
