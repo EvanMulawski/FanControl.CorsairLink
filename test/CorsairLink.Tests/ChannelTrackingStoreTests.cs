@@ -1,8 +1,9 @@
 ﻿namespace CorsairLink.Tests
 {
-    public class ChannelTrackingStoreTests
+    [TestClass]
+    public sealed class ChannelTrackingStoreTests
     {
-        [Fact]
+        [TestMethod]
         public void ApplyChanges_Should_UpdateStore_When_QueueHasItems()
         {
             // Arrange
@@ -14,12 +15,12 @@
             var result = store.ApplyChanges();
 
             // Assert
-            Assert.True(result);
-            Assert.Equal(10, store[1]);
-            Assert.Equal(20, store[2]);
+            Assert.IsTrue(result);
+            Assert.AreEqual(10, store[1]);
+            Assert.AreEqual(20, store[2]);
         }
 
-        [Fact]
+        [TestMethod]
         public void ApplyChanges_Should_NotUpdateStore_When_QueueIsEmpty()
         {
             // Arrange
@@ -29,10 +30,10 @@
             var result = store.ApplyChanges();
 
             // Assert
-            Assert.False(result);
+            Assert.IsFalse(result);
         }
 
-        [Fact]
+        [TestMethod]
         public void ApplyChanges_Should_UpdateStore_When_QueueHasItemsAfterChangesApplied()
         {
             // Arrange
@@ -46,12 +47,12 @@
             var result = store.ApplyChanges();
 
             // Assert
-            Assert.True(result);
-            Assert.Equal(0, store[1]);
-            Assert.Equal(20, store[2]);
+            Assert.IsTrue(result);
+            Assert.AreEqual(0, store[1]);
+            Assert.AreEqual(20, store[2]);
         }
 
-        [Fact]
+        [TestMethod]
         public void ApplyChanges_Should_NotUpdateStore_When_QueueHasItemsNotYetApplied()
         {
             // Arrange
@@ -64,11 +65,11 @@
             store[1] = 0;
 
             // Assert
-            Assert.Equal(10, store[1]);
-            Assert.Equal(20, store[2]);
+            Assert.AreEqual(10, store[1]);
+            Assert.AreEqual(20, store[2]);
         }
 
-        [Fact]
+        [TestMethod]
         public void ApplyChanges_Should_NotUpdateStore_When_QueueDoesNotChangeCurrentValues()
         {
             // Arrange
@@ -82,10 +83,10 @@
             var result = store.ApplyChanges();
 
             // Assert
-            Assert.False(result);
+            Assert.IsFalse(result);
         }
 
-        [Fact]
+        [TestMethod]
         public void Clear_Should_ClearQueueAndStore()
         {
             // Arrange
@@ -97,8 +98,8 @@
             store.Clear();
 
             // Assert
-            Assert.Empty(store.Channels);
-            Assert.Equal(0, store.QueueLength);
+            Assert.IsEmpty(store.Channels);
+            Assert.AreEqual(0, store.QueueLength);
         }
     }
 }

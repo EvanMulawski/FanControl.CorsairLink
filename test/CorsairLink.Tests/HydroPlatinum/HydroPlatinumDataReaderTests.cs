@@ -2,9 +2,10 @@
 
 namespace CorsairLink.Tests.HydroPlatinum;
 
-public class HydroPlatinumDataReaderTests
+[TestClass]
+public sealed class HydroPlatinumDataReaderTests
 {
-    [Fact]
+    [TestMethod]
     public void GetState_ReturnsExpectedState_WhenDeviceHasThreeFans()
     {
         // Arrange
@@ -15,21 +16,21 @@ public class HydroPlatinumDataReaderTests
         var state = sut.GetState(data);
 
         // Assert
-        Assert.Equal(0xE8, state.SequenceNumber);
-        Assert.Equal(DeviceStatus.Success, state.Status);
-        Assert.Equal(1, state.FirmwareVersionMajor);
-        Assert.Equal(1, state.FirmwareVersionMinor);
-        Assert.Equal(32, state.FirmwareVersionRevision);
-        Assert.Equal(3, state.FanRpm.Length);
-        Assert.Equal(568, state.FanRpm[0]);
-        Assert.Equal(566, state.FanRpm[1]);
-        Assert.Equal(586, state.FanRpm[2]);
-        Assert.Equal(PumpMode.Performance, state.PumpMode);
-        Assert.Equal(2688, state.PumpRpm);
-        Assert.Equal(25.7f, state.LiquidTempCelsius);
+        Assert.AreEqual(0xE8, state.SequenceNumber);
+        Assert.AreEqual(DeviceStatus.Success, state.Status);
+        Assert.AreEqual(1, state.FirmwareVersionMajor);
+        Assert.AreEqual(1, state.FirmwareVersionMinor);
+        Assert.AreEqual(32, state.FirmwareVersionRevision);
+        Assert.AreEqual(3, state.FanRpm.Length);
+        Assert.AreEqual(568, state.FanRpm[0]);
+        Assert.AreEqual(566, state.FanRpm[1]);
+        Assert.AreEqual(586, state.FanRpm[2]);
+        Assert.AreEqual(PumpMode.Performance, state.PumpMode);
+        Assert.AreEqual(2688, state.PumpRpm);
+        Assert.AreEqual(25.7f, state.LiquidTempCelsius);
     }
 
-    [Fact]
+    [TestMethod]
     public void GetState_ReturnsExpectedState_WhenDeviceHasTwoFans()
     {
         // Arrange
@@ -40,16 +41,16 @@ public class HydroPlatinumDataReaderTests
         var state = sut.GetState(data);
 
         // Assert
-        Assert.Equal(0xE8, state.SequenceNumber);
-        Assert.Equal(DeviceStatus.Success, state.Status);
-        Assert.Equal(1, state.FirmwareVersionMajor);
-        Assert.Equal(1, state.FirmwareVersionMinor);
-        Assert.Equal(32, state.FirmwareVersionRevision);
-        Assert.Equal(2, state.FanRpm.Length);
-        Assert.Equal(568, state.FanRpm[0]);
-        Assert.Equal(566, state.FanRpm[1]);
-        Assert.Equal(PumpMode.Performance, state.PumpMode);
-        Assert.Equal(2688, state.PumpRpm);
-        Assert.Equal(25.7f, state.LiquidTempCelsius);
+        Assert.AreEqual(0xE8, state.SequenceNumber);
+        Assert.AreEqual(DeviceStatus.Success, state.Status);
+        Assert.AreEqual(1, state.FirmwareVersionMajor);
+        Assert.AreEqual(1, state.FirmwareVersionMinor);
+        Assert.AreEqual(32, state.FirmwareVersionRevision);
+        Assert.AreEqual(2, state.FanRpm.Length);
+        Assert.AreEqual(568, state.FanRpm[0]);
+        Assert.AreEqual(566, state.FanRpm[1]);
+        Assert.AreEqual(PumpMode.Performance, state.PumpMode);
+        Assert.AreEqual(2688, state.PumpRpm);
+        Assert.AreEqual(25.7f, state.LiquidTempCelsius);
     }
 }

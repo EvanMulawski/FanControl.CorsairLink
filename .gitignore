@@ -4,3 +4,7 @@ obj
 .vs
 *.user
 PublishProfiles
+TestResults
+*.trx
+*.coverage
+*.cobertura.xml

@@ -2,9 +2,10 @@
 
 namespace CorsairLink.Tests.ICueLink;
 
-public class LinkHubDataReaderTests
+[TestClass]
+public sealed class LinkHubDataReaderTests
 {
-    [Fact]
+    [TestMethod]
     public void GetDevices_ReturnsAllSubDevices__1()
     {
         // Arrange
@@ -14,12 +15,12 @@ public class LinkHubDataReaderTests
         var devices = LinkHubDataReader.GetDevices(data);
 
         // Assert
-        Assert.Equal(6, devices.Count);
-        Assert.Equal(0x07, devices.OnChannel(10).Model);
-        Assert.Equal(0x00, devices.OnChannel(10).Variant);
+        Assert.AreEqual(6, devices.Count);
+        Assert.AreEqual(0x07, devices.OnChannel(10).Model);
+        Assert.AreEqual(0x00, devices.OnChannel(10).Variant);
     }
 
-    [Fact]
+    [TestMethod]
     public void GetDevices_ReturnsAllSubDevices__2()
     {
         // Arrange
@@ -29,12 +30,12 @@ public class LinkHubDataReaderTests
         var devices = LinkHubDataReader.GetDevices(data);
 
         // Assert
-        Assert.Equal(8, devices.Count);
-        Assert.Equal(0x07, devices.OnChannel(10).Model);
-        Assert.Equal(0x05, devices.OnChannel(10).Variant);
+        Assert.AreEqual(8, devices.Count);
+        Assert.AreEqual(0x07, devices.OnChannel(10).Model);
+        Assert.AreEqual(0x05, devices.OnChannel(10).Variant);
     }
 
-    [Fact]
+    [TestMethod]
     public void GetDevices_ReturnsAllSubDevices__3()
     {
         // Arrange
@@ -44,12 +45,12 @@ public class LinkHubDataReaderTests
         var devices = LinkHubDataReader.GetDevices(data);
 
         // Assert
-        Assert.Equal(4, devices.Count);
-        Assert.Equal(0x09, devices.OnChannel(8).Model);
-        Assert.Equal(0x00, devices.OnChannel(8).Variant);
+        Assert.AreEqual(4, devices.Count);
+        Assert.AreEqual(0x09, devices.OnChannel(8).Model);
+        Assert.AreEqual(0x00, devices.OnChannel(8).Variant);
     }
 
-    [Fact]
+    [TestMethod]
     public void GetDevices_ReturnsAllSubDevices__4()
     {
         // Arrange
@@ -59,16 +60,16 @@ public class LinkHubDataReaderTests
         var devices = LinkHubDataReader.GetDevices(data);
 
         // Assert
-        Assert.Equal(3, devices.Count);
-        Assert.Equal(0x0c, devices.OnChannel(1).Model);
-        Assert.Equal(0x00, devices.OnChannel(1).Variant);
-        Assert.Equal(0x0e, devices.OnChannel(2).Model);
-        Assert.Equal(0x00, devices.OnChannel(2).Variant);
-        Assert.Equal(0x09, devices.OnChannel(13).Model);
-        Assert.Equal(0x00, devices.OnChannel(13).Variant);
+        Assert.AreEqual(3, devices.Count);
+        Assert.AreEqual(0x0c, devices.OnChannel(1).Model);
+        Assert.AreEqual(0x00, devices.OnChannel(1).Variant);
+        Assert.AreEqual(0x0e, devices.OnChannel(2).Model);
+        Assert.AreEqual(0x00, devices.OnChannel(2).Variant);
+        Assert.AreEqual(0x09, devices.OnChannel(13).Model);
+        Assert.AreEqual(0x00, devices.OnChannel(13).Variant);
     }
 
-    [Fact]
+    [TestMethod]
     public void GetDevices_ReturnsAllSubDevices_WhenContinuationPacketAvailable__1()
     {
         // Arrange
@@ -80,17 +81,17 @@ public class LinkHubDataReaderTests
         var deviceUniqueChannelCount = devices.Select(x => x.Channel).Distinct().Count();
 
         // Assert
-        Assert.Equal(15, devices.Count);
-        Assert.Equal(devices.Count, deviceUniqueChannelCount);
-        Assert.Equal(0x02, devices.OnChannel(1).Model);
-        Assert.Equal(0x00, devices.OnChannel(1).Variant);
-        Assert.Equal(0x02, devices.OnChannel(14).Model);
-        Assert.Equal(0x00, devices.OnChannel(14).Variant);
-        Assert.Equal(0x02, devices.OnChannel(15).Model);
-        Assert.Equal(0x00, devices.OnChannel(15).Variant);
+        Assert.AreEqual(15, devices.Count);
+        Assert.AreEqual(devices.Count, deviceUniqueChannelCount);
+        Assert.AreEqual(0x02, devices.OnChannel(1).Model);
+        Assert.AreEqual(0x00, devices.OnChannel(1).Variant);
+        Assert.AreEqual(0x02, devices.OnChannel(14).Model);
+        Assert.AreEqual(0x00, devices.OnChannel(14).Variant);
+        Assert.AreEqual(0x02, devices.OnChannel(15).Model);
+        Assert.AreEqual(0x00, devices.OnChannel(15).Variant);
     }
 
-    [Fact]
+    [TestMethod]
     public void GetDevices_ReturnsAllSubDevices_WhenContinuationPacketAvailable__2()
     {
         // Arrange
@@ -102,15 +103,15 @@ public class LinkHubDataReaderTests
         var deviceUniqueChannelCount = devices.Select(x => x.Channel).Distinct().Count();
 
         // Assert
-        Assert.Equal(18, devices.Count);
-        Assert.Equal(devices.Count, deviceUniqueChannelCount);
-        Assert.Equal(0x04, devices.OnChannel(1).Model);
-        Assert.Equal(0x00, devices.OnChannel(1).Variant);
-        Assert.Equal(0x13, devices.OnChannel(6).Model);
-        Assert.Equal(0x00, devices.OnChannel(6).Variant);
+        Assert.AreEqual(18, devices.Count);
+        Assert.AreEqual(devices.Count, deviceUniqueChannelCount);
+        Assert.AreEqual(0x04, devices.OnChannel(1).Model);
+        Assert.AreEqual(0x00, devices.OnChannel(1).Variant);
+        Assert.AreEqual(0x13, devices.OnChannel(6).Model);
+        Assert.AreEqual(0x00, devices.OnChannel(6).Variant);
     }
 
-    [Fact]
+    [TestMethod]
     public void GetDevices_ReturnsAllSubDevices_WhenContinuationPacketAvailableAndEmpty__3()
     {
         // Arrange
@@ -122,11 +123,11 @@ public class LinkHubDataReaderTests
         var deviceUniqueChannelCount = devices.Select(x => x.Channel).Distinct().Count();
 
         // Assert
-        Assert.Equal(13, devices.Count);
-        Assert.Equal(devices.Count, deviceUniqueChannelCount);
+        Assert.AreEqual(13, devices.Count);
+        Assert.AreEqual(devices.Count, deviceUniqueChannelCount);
     }
 
-    [Fact]
+    [TestMethod]
     public void GetFirmwareVersion_ReturnsHumanReadableVersionString()
     {
         // Arrange
@@ -136,10 +137,10 @@ public class LinkHubDataReaderTests
         var firmwareVersion = LinkHubDataReader.GetFirmwareVersion(data);
 
         // Assert
-        Assert.Equal("2.9.488", firmwareVersion);
+        Assert.AreEqual("2.9.488", firmwareVersion);
     }
 
-    [Fact]
+    [TestMethod]
     public void GetSpeedSensors_ReturnsAllSpeedSensors()
     {
         // Arrange
@@ -149,16 +150,16 @@ public class LinkHubDataReaderTests
         var sensors = LinkHubDataReader.GetSpeedSensors(data);
 
         // Assert
-        Assert.Equal(15, sensors.Count);
-        Assert.Equal(0, sensors.ElementAt(0).Channel);
-        Assert.Equal(LinkHubSpeedSensorStatus.Unavailable, sensors.ElementAt(0).Status);
-        Assert.Equal(default, sensors.ElementAt(0).Rpm);
-        Assert.Equal(1, sensors.ElementAt(1).Channel);
-        Assert.Equal(LinkHubSpeedSensorStatus.Available, sensors.ElementAt(1).Status);
-        Assert.Equal(482, sensors.ElementAt(1).Rpm);
+        Assert.AreEqual(15, sensors.Count);
+        Assert.AreEqual(0, sensors.ElementAt(0).Channel);
+        Assert.AreEqual(LinkHubSpeedSensorStatus.Unavailable, sensors.ElementAt(0).Status);
+        Assert.AreEqual(default, sensors.ElementAt(0).Rpm);
+        Assert.AreEqual(1, sensors.ElementAt(1).Channel);
+        Assert.AreEqual(LinkHubSpeedSensorStatus.Available, sensors.ElementAt(1).Status);
+        Assert.AreEqual(482, sensors.ElementAt(1).Rpm);
     }
 
-    [Fact]
+    [TestMethod]
     public void GetTemperatureSensors_ReturnsAllTemperatureSensors()
     {
         // Arrange
@@ -168,12 +169,12 @@ public class LinkHubDataReaderTests
         var sensors = LinkHubDataReader.GetTemperatureSensors(data);
 
         // Assert
-        Assert.Equal(15, sensors.Count);
-        Assert.Equal(0, sensors.ElementAt(0).Channel);
-        Assert.Equal(LinkHubTemperatureSensorStatus.Unavailable, sensors.ElementAt(0).Status);
-        Assert.Equal(default, sensors.ElementAt(0).TempCelsius);
-        Assert.Equal(1, sensors.ElementAt(1).Channel);
-        Assert.Equal(LinkHubTemperatureSensorStatus.Available, sensors.ElementAt(1).Status);
-        Assert.Equal(20.8f, sensors.ElementAt(1).TempCelsius!.Value, 0.1f);
+        Assert.AreEqual(15, sensors.Count);
+        Assert.AreEqual(0, sensors.ElementAt(0).Channel);
+        Assert.AreEqual(LinkHubTemperatureSensorStatus.Unavailable, sensors.ElementAt(0).Status);
+        Assert.AreEqual(default, sensors.ElementAt(0).TempCelsius);
+        Assert.AreEqual(1, sensors.ElementAt(1).Channel);
+        Assert.AreEqual(LinkHubTemperatureSensorStatus.Available, sensors.ElementAt(1).Status);
+        Assert.AreEqual(20.8f, sensors.ElementAt(1).TempCelsius!.Value, 0.1f);
     }
 }

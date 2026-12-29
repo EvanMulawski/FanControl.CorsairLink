@@ -2,11 +2,12 @@
 
 namespace CorsairLink.Tests.HydroPlatinum
 {
-    public class HydroPlatinumDataWriterTests
+    [TestClass]
+    public sealed class HydroPlatinumDataWriterTests
     {
-        [Theory]
-        [InlineData("FFE81120008C39BF1913039EE803333802039EE80333360202FF0000FF800A01000000000000039E0000334A0200000000000000000000000000000000000000", 0x56)]
-        [InlineData("3F88FF00FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF", 0xE8)]
+        [TestMethod]
+        [DataRow("FFE81120008C39BF1913039EE803333802039EE80333360202FF0000FF800A01000000000000039E0000334A0200000000000000000000000000000000000000", (byte)0x56)]
+        [DataRow("3F88FF00FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF", (byte)0xE8)]
         public void CalculateChecksumByte_ShouldReturnExpectedChecksum(string packetString, byte expectedChecksum)
         {
             // Arrange
@@ -17,10 +18,10 @@ namespace CorsairLink.Tests.HydroPlatinum
             var result = sut.CalculateChecksumByte(packet);
 
             // Assert
-            Assert.Equal(expectedChecksum, result);
+            Assert.AreEqual(expectedChecksum, result);
         }
 
-        [Fact]
+        [TestMethod]
         public void CreateCommandPacket_ShouldReturnExpectedPacket()
         {
             // Arrange
@@ -34,15 +35,15 @@ namespace CorsairLink.Tests.HydroPlatinum
             var checksumByte = sut.CalculateChecksumByte(result);
 
             // Assert
-            Assert.Equal(HydroPlatinumDataWriter.PAYLOAD_LENGTH, result[0]);
-            Assert.Equal(command | sequenceNumber, result[1]);
-            Assert.Equal(data[0], result[HydroPlatinumDataWriter.PAYLOAD_DATA_START_IDX]);
-            Assert.Equal(data[1], result[HydroPlatinumDataWriter.PAYLOAD_DATA_START_IDX + 1]);
-            Assert.Equal(data[2], result[HydroPlatinumDataWriter.PAYLOAD_DATA_START_IDX + 2]);
-            Assert.Equal(checksumByte, result[HydroPlatinumDataWriter.PACKET_SIZE - 1]);
+            Assert.AreEqual(HydroPlatinumDataWriter.PAYLOAD_LENGTH, result[0]);
+            Assert.AreEqual(command | sequenceNumber, result[1]);
+            Assert.AreEqual(data[0], result[HydroPlatinumDataWriter.PAYLOAD_DATA_START_IDX]);
+            Assert.AreEqual(data[1], result[HydroPlatinumDataWriter.PAYLOAD_DATA_START_IDX + 1]);
+            Assert.AreEqual(data[2], result[HydroPlatinumDataWriter.PAYLOAD_DATA_START_IDX + 2]);
+            Assert.AreEqual(checksumByte, result[HydroPlatinumDataWriter.PACKET_SIZE - 1]);
         }
 
-        [Fact]
+        [TestMethod]
         public void CreateDefaultLightingColorData_ShouldReturnExpectedColorData()
         {
             // Arrange
@@ -59,13 +60,13 @@ namespace CorsairLink.Tests.HydroPlatinum
                 switch (c)
                 {
                     case 0:
-                        Assert.Equal(colorB, result[c]);
+                        Assert.AreEqual(colorB, result[c]);
                         break;
                     case 1:
-                        Assert.Equal(colorG, result[c]);
+                        Assert.AreEqual(colorG, result[c]);
                         break;
                     case 2:
-                        Assert.Equal(colorR, result[c]);
+                        Assert.AreEqual(colorR, result[c]);
                         break;
                 }
             }

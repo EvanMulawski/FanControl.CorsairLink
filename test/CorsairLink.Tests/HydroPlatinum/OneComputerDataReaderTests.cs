@@ -2,9 +2,10 @@
 
 namespace CorsairLink.Tests.HydroPlatinum;
 
-public class OneComputerDataReaderTests
+[TestClass]
+public sealed class OneComputerDataReaderTests
 {
-    [Fact]
+    [TestMethod]
     public void GetState_ReturnsExpectedState()
     {
         // Arrange
@@ -15,16 +16,16 @@ public class OneComputerDataReaderTests
         var state = (OneComputerDeviceState)sut.GetState(data);
 
         // Assert
-        Assert.Equal(0x28, state.SequenceNumber);
-        Assert.Equal(DeviceStatus.Success, state.Status);
-        Assert.Equal(1, state.FirmwareVersionMajor);
-        Assert.Equal(0, state.FirmwareVersionMinor);
-        Assert.Equal(7, state.FirmwareVersionRevision);
-        Assert.Equal(0, state.FanRpm);
-        Assert.Equal(PumpMode.Performance, state.PumpMode);
-        Assert.Equal(2792, state.PumpRpm);
-        Assert.Equal(35.2f, state.LiquidTempCelsius);
-        Assert.Equal(1940, state.GpuPumpRpm);
-        Assert.Equal(25.0f, state.GpuLiquidTempCelsius);
+        Assert.AreEqual(0x28, state.SequenceNumber);
+        Assert.AreEqual(DeviceStatus.Success, state.Status);
+        Assert.AreEqual(1, state.FirmwareVersionMajor);
+        Assert.AreEqual(0, state.FirmwareVersionMinor);
+        Assert.AreEqual(7, state.FirmwareVersionRevision);
+        Assert.AreEqual(0, state.FanRpm);
+        Assert.AreEqual(PumpMode.Performance, state.PumpMode);
+        Assert.AreEqual(2792, state.PumpRpm);
+        Assert.AreEqual(35.2f, state.LiquidTempCelsius);
+        Assert.AreEqual(1940, state.GpuPumpRpm);
+        Assert.AreEqual(25.0f, state.GpuLiquidTempCelsius);
     }
 }

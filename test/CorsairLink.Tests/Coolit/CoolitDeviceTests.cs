@@ -2,11 +2,12 @@
 
 namespace CorsairLink.Tests.Coolit
 {
-    public class CoolitDeviceTests
+    [TestClass]
+    public sealed class CoolitDeviceTests
     {
-        [Theory]
-        [InlineData(0xfb, 0x16, (short)22)]
-        [InlineData(0x3d, 0xb2, default)]
+        [TestMethod]
+        [DataRow((byte)0xfb, (byte)0x16, (short)22)]
+        [DataRow((byte)0x3d, (byte)0xb2, default)]
         public void ParseTemperatureSensorValue_ShouldReturnCorrectTemperature_WhenDataBytesEqualPositiveNumber(byte byte3, byte byte4, short? expected)
         {
             // Arrange
@@ -16,22 +17,22 @@ namespace CorsairLink.Tests.Coolit
             var result = CoolitDevice.ParseTemperatureSensorValue(data);
 
             // Assert
-            Assert.Equal(expected, result);
+            Assert.AreEqual(expected, result);
         }
 
-        [Theory]
-        [InlineData(0x00, 0x00)]
-        [InlineData(0x01, 0x02)]
-        [InlineData(0x32, 0x7f)]
-        [InlineData(0x64, 0xff)]
-        [InlineData(0xff, 0xff)]
+        [TestMethod]
+        [DataRow((byte)0x00, (byte)0x00)]
+        [DataRow((byte)0x01, (byte)0x02)]
+        [DataRow((byte)0x32, (byte)0x7f)]
+        [DataRow((byte)0x64, (byte)0xff)]
+        [DataRow((byte)0xff, (byte)0xff)]
         public void CreateFanPowerValue_ShouldReturnExpectedValue(byte percent, byte expected)
         {
             // Act
             var result = CoolitDevice.CreateFanPowerValue(percent);
 
             // Assert
-            Assert.Equal(expected, result);
+            Assert.AreEqual(expected, result);
         }
     }
 }

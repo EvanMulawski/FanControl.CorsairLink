@@ -12,7 +12,7 @@ public sealed class CorsairLinkPlugin : IPlugin
 {
 #if NETFRAMEWORK
     private const string PLUGIN_NET_TARGET_FRAMEWORK = "NETFX";
-#elif NET8_0_OR_GREATER
+#elif NET10_0_OR_GREATER
     private const string PLUGIN_NET_TARGET_FRAMEWORK = "NET";
 #else
     private const string PLUGIN_NET_TARGET_FRAMEWORK = "UNKNOWN";

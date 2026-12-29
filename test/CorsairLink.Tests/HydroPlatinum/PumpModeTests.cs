@@ -3,15 +3,16 @@ using CorsairLink.Devices.HydroPlatinum;
 
 namespace CorsairLink.Tests.HydroPlatinum
 {
-    public class PumpModeTests
+    [TestClass]
+    public sealed class PumpModeTests
     {
-        [Theory]
-        [InlineData(0, PumpMode.Quiet)]
-        [InlineData(33, PumpMode.Quiet)]
-        [InlineData(34, PumpMode.Balanced)]
-        [InlineData(67, PumpMode.Balanced)]
-        [InlineData(68, PumpMode.Performance)]
-        [InlineData(100, PumpMode.Performance)]
+        [TestMethod]
+        [DataRow(0, PumpMode.Quiet)]
+        [DataRow(33, PumpMode.Quiet)]
+        [DataRow(34, PumpMode.Balanced)]
+        [DataRow(67, PumpMode.Balanced)]
+        [DataRow(68, PumpMode.Performance)]
+        [DataRow(100, PumpMode.Performance)]
         public void GetPumpMode_ShouldReturnExpectedPumpMode(int requestedPowerPercent, PumpMode expectedPumpMode)
         {
             // Arrange
@@ -21,7 +22,7 @@ namespace CorsairLink.Tests.HydroPlatinum
             var result = HydroPlatinumDevice.GetPumpMode(requestedPower);
 
             // Assert
-            Assert.Equal(expectedPumpMode, result);
+            Assert.AreEqual(expectedPumpMode, result);
         }
     }
 }

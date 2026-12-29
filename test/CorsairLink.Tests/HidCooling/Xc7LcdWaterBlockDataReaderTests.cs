@@ -2,9 +2,10 @@
 
 namespace CorsairLink.Tests.HidCooling;
 
-public class Xc7LcdWaterBlockDataReaderTests
+[TestClass]
+public sealed class Xc7LcdWaterBlockDataReaderTests
 {
-    [Fact]
+    [TestMethod]
     public void GetFirmwareVersion_ReturnsVersionString()
     {
         // Arrange
@@ -14,10 +15,10 @@ public class Xc7LcdWaterBlockDataReaderTests
         var firmwareVersion = Xc7LcdWaterBlockDataReader.GetFirmwareVersion(data);
 
         // Assert
-        Assert.Equal("0.0.0.19", firmwareVersion);
+        Assert.AreEqual("0.0.0.19", firmwareVersion);
     }
 
-    [Fact]
+    [TestMethod]
     public void GetLiquidTemperature_ReturnsLiquidTemperatureValue()
     {
         // Arrange
@@ -27,6 +28,6 @@ public class Xc7LcdWaterBlockDataReaderTests
         var liquidTemp = Xc7LcdWaterBlockDataReader.GetLiquidTemperature(data);
 
         // Assert
-        Assert.Equal(26.1f, liquidTemp, 0.05f);
+        Assert.AreEqual(26.1f, liquidTemp, 0.05f);
     }
 }

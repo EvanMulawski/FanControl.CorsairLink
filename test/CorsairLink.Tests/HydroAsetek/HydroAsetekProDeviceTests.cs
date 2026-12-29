@@ -2,9 +2,10 @@
 
 namespace CorsairLink.Tests.HydroAsetek;
 
-public class HydroAsetekProDeviceTests
+[TestClass]
+public sealed class HydroAsetekProDeviceTests
 {
-    [Fact]
+    [TestMethod]
     public void GenerateChecksum_ShouldReturnExpectedCrc16Bytes()
     {
         // Arrange
@@ -18,6 +19,6 @@ public class HydroAsetekProDeviceTests
         var result = HydroAsetekProDevice.GenerateChecksum(bytes);
 
         // Assert
-        Assert.Equal(63835, result);
+        Assert.AreEqual(63835, result);
     }
 }

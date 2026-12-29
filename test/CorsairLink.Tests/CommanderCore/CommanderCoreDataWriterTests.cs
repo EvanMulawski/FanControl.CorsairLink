@@ -2,9 +2,10 @@
 
 namespace CorsairLink.Tests.CommanderCore;
 
-public class CommanderCoreDataWriterTests
+[TestClass]
+public sealed class CommanderCoreDataWriterTests
 {
-    [Fact]
+    [TestMethod]
     public void CreateSoftwareSpeedFixedPercentData_ReturnsSingleZeroByte_WhenChannelSpeedsEmpty()
     {
         // Arrange
@@ -17,10 +18,10 @@ public class CommanderCoreDataWriterTests
         var data = CommanderCoreDataWriter.CreateSoftwareSpeedFixedPercentData(channelSpeeds);
 
         // Assert
-        Assert.Equal("00", data.ToHexString());
+        Assert.AreEqual("00", data.ToHexString());
     }
 
-    [Fact]
+    [TestMethod]
     public void CreateSoftwareSpeedFixedPercentData_ReturnsExpectedBytes_WhenChannelSpeedsNotEmpty()
     {
         // Arrange
@@ -34,10 +35,10 @@ public class CommanderCoreDataWriterTests
         var data = CommanderCoreDataWriter.CreateSoftwareSpeedFixedPercentData(channelSpeeds);
 
         // Assert
-        Assert.Equal("020000320001006400", data.ToHexString());
+        Assert.AreEqual("020000320001006400", data.ToHexString());
     }
 
-    [Fact]
+    [TestMethod]
     public void CreateCommandPacket_ReturnsExpectedBytes()
     {
         // Arrange
@@ -51,10 +52,10 @@ public class CommanderCoreDataWriterTests
         var packetData = packet.AsSpan(2 + command.Length, data.Length).ToArray();
 
         // Assert
-        Assert.Equal(bufferSize, packet.Length);
-        Assert.Equal(0x00, packet[0]);
-        Assert.Equal(0x08, packet[1]);
-        Assert.Equal(command, packetCommand);
-        Assert.Equal(data, packetData);
+        Assert.AreEqual(bufferSize, packet.Length);
+        Assert.AreEqual(0x00, packet[0]);
+        Assert.AreEqual(0x08, packet[1]);
+        CollectionAssert.AreEqual(command, packetCommand);
+        CollectionAssert.AreEqual(data, packetData);
     }
 }

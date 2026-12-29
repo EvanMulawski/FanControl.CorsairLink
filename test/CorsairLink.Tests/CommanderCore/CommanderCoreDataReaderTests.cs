@@ -2,9 +2,10 @@
 
 namespace CorsairLink.Tests.CommanderCore;
 
-public class CommanderCoreDataReaderTests
+[TestClass]
+public sealed class CommanderCoreDataReaderTests
 {
-    [Fact]
+    [TestMethod]
     public void GetFirmwareVersion_ReturnsHumanReadableVersionString()
     {
         // Arrange
@@ -14,10 +15,10 @@ public class CommanderCoreDataReaderTests
         var firmwareVersion = CommanderCoreDataReader.GetFirmwareVersion(data);
 
         // Assert
-        Assert.Equal("2.11.221", firmwareVersion);
+        Assert.AreEqual("2.11.221", firmwareVersion);
     }
 
-    [Fact]
+    [TestMethod]
     public void GetSpeedSensors_ReturnsAllSpeedSensors()
     {
         // Arrange
@@ -28,16 +29,16 @@ public class CommanderCoreDataReaderTests
         var sensors = CommanderCoreDataReader.GetSpeedSensors(connectedSpeedsData, speedsData);
 
         // Assert
-        Assert.Equal(7, sensors.Count);
-        Assert.Equal(5, sensors.ElementAt(5).Channel);
-        Assert.False(sensors.ElementAt(5).IsConnected);
-        Assert.Equal(default, sensors.ElementAt(5).Rpm);
-        Assert.Equal(0, sensors.ElementAt(0).Channel);
-        Assert.True(sensors.ElementAt(0).IsConnected);
-        Assert.Equal(2708, sensors.ElementAt(0).Rpm);
+        Assert.AreEqual(7, sensors.Count);
+        Assert.AreEqual(5, sensors.ElementAt(5).Channel);
+        Assert.IsFalse(sensors.ElementAt(5).IsConnected);
+        Assert.AreEqual(default, sensors.ElementAt(5).Rpm);
+        Assert.AreEqual(0, sensors.ElementAt(0).Channel);
+        Assert.IsTrue(sensors.ElementAt(0).IsConnected);
+        Assert.AreEqual(2708, sensors.ElementAt(0).Rpm);
     }
 
-    [Fact]
+    [TestMethod]
     public void GetTemperatureSensors_ReturnsAllTemperatureSensors()
     {
         // Arrange
@@ -47,16 +48,16 @@ public class CommanderCoreDataReaderTests
         var sensors = CommanderCoreDataReader.GetTemperatureSensors(data);
 
         // Assert
-        Assert.Equal(2, sensors.Count);
-        Assert.Equal(1, sensors.ElementAt(1).Channel);
-        Assert.False(sensors.ElementAt(1).IsConnected);
-        Assert.Equal(default, sensors.ElementAt(1).TempCelsius);
-        Assert.Equal(0, sensors.ElementAt(0).Channel);
-        Assert.True(sensors.ElementAt(0).IsConnected);
-        Assert.Equal(51.8f, sensors.ElementAt(0).TempCelsius!.Value, 0.1f);
+        Assert.AreEqual(2, sensors.Count);
+        Assert.AreEqual(1, sensors.ElementAt(1).Channel);
+        Assert.IsFalse(sensors.ElementAt(1).IsConnected);
+        Assert.AreEqual(default, sensors.ElementAt(1).TempCelsius);
+        Assert.AreEqual(0, sensors.ElementAt(0).Channel);
+        Assert.IsTrue(sensors.ElementAt(0).IsConnected);
+        Assert.AreEqual(51.8f, sensors.ElementAt(0).TempCelsius!.Value, 0.1f);
     }
 
-    [Fact]
+    [TestMethod]
     public void GetSpeedSensors_ReturnsAllSpeedSensorsForCommanderDuoArgbMode()
     {
         // Arrange
@@ -67,12 +68,12 @@ public class CommanderCoreDataReaderTests
         var sensors = CommanderCoreDataReader.GetSpeedSensors(connectedSpeedsData, speedsData);
 
         // Assert
-        Assert.Equal(2, sensors.Count);
-        Assert.Equal(0, sensors.ElementAt(0).Channel);
-        Assert.True(sensors.ElementAt(0).IsConnected);
-        Assert.Equal(1124, sensors.ElementAt(0).Rpm);
-        Assert.Equal(1, sensors.ElementAt(1).Channel);
-        Assert.True(sensors.ElementAt(1).IsConnected);
-        Assert.Equal(1127, sensors.ElementAt(1).Rpm);
+        Assert.AreEqual(2, sensors.Count);
+        Assert.AreEqual(0, sensors.ElementAt(0).Channel);
+        Assert.IsTrue(sensors.ElementAt(0).IsConnected);
+        Assert.AreEqual(1124, sensors.ElementAt(0).Rpm);
+        Assert.AreEqual(1, sensors.ElementAt(1).Channel);
+        Assert.IsTrue(sensors.ElementAt(1).IsConnected);
+        Assert.AreEqual(1127, sensors.ElementAt(1).Rpm);
     }
 }
