@@ -26,6 +26,7 @@ public class OneComputerDataReader : HydroPlatinumDataReader
             PumpMode = baseState.PumpMode,
             PumpRpm = baseState.PumpRpm,
             SequenceNumber = baseState.SequenceNumber,
+            Status = baseState.Status,
         };
 
         var gpuTempRaw = (double)BinaryPrimitives.ReadInt16LittleEndian(packet.Slice(49, 2));
