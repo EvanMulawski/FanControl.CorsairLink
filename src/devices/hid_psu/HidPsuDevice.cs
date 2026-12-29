@@ -246,18 +246,37 @@ public sealed class HidPsuDevice : DeviceBase
     {
         LogDebug("WriteRequestedSpeeds");
 
-        var forceUpdateMode = false;
+        var powerChanged = _requestedChannelPower.ApplyChanges();
+        var modeChanged = _fanControlModeStore.ApplyChanges();
 
-        if (_requestedChannelPower.ApplyChanges())
+        if (!powerChanged && !modeChanged)
         {
-            forceUpdateMode = true;
-            SetFanPower(_requestedChannelPower[SPEED_CHANNEL]);
+            return;
         }
 
-        if (_fanControlModeStore.ApplyChanges() || forceUpdateMode)
+        try
         {
-            var mode = _fanControlModeStore[SPEED_CHANNEL];
-            SetFanControlMode(mode);
+            if (powerChanged)
+            {
+                SetFanPower(_requestedChannelPower[SPEED_CHANNEL]);
+            }
+
+            // always set the mode after setting the power
+            SetFanControlMode(_fanControlModeStore[SPEED_CHANNEL]);
+        }
+        catch
+        {
+            if (powerChanged)
+            {
+                _requestedChannelPower.MarkDirty();
+            }
+
+            if (modeChanged)
+            {
+                _fanControlModeStore.MarkDirty();
+            }
+
+            throw;
         }
     }
 

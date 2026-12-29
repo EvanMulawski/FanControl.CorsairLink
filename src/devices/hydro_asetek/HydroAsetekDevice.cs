@@ -173,7 +173,15 @@ public sealed class HydroAsetekDevice : DeviceBase
 
         if (_requestedChannelPower.ApplyChanges())
         {
-            _ = SetPumpPower(_requestedChannelPower[PUMP_CHANNEL]);
+            try
+            {
+                _ = SetPumpPower(_requestedChannelPower[PUMP_CHANNEL]);
+            }
+            catch
+            {
+                _requestedChannelPower.MarkDirty();
+                throw;
+            }
         }
 
         // have to write to read anyway

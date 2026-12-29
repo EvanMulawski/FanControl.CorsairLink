@@ -87,6 +87,56 @@
         }
 
         [TestMethod]
+        public void ApplyChanges_Should_ReturnTrueOnce_When_MarkedDirty()
+        {
+            // Arrange
+            var store = new ChannelTrackingStore();
+            store[1] = 10;
+            _ = store.ApplyChanges();
+            store.MarkDirty();
+
+            // Act
+            var first = store.ApplyChanges();
+            var second = store.ApplyChanges();
+
+            // Assert
+            Assert.IsTrue(first);
+            Assert.IsFalse(second);
+            Assert.AreEqual(10, store[1]);
+        }
+
+        [TestMethod]
+        public void ApplyChanges_Should_ReturnFalse_When_MarkedDirtyWithoutValues()
+        {
+            // Arrange
+            var store = new ChannelTrackingStore();
+            store.MarkDirty();
+
+            // Act
+            var result = store.ApplyChanges();
+
+            // Assert
+            Assert.IsFalse(result);
+        }
+
+        [TestMethod]
+        public void Clear_Should_ClearDirtyMark()
+        {
+            // Arrange
+            var store = new ChannelTrackingStore();
+            store[1] = 10;
+            _ = store.ApplyChanges();
+            store.MarkDirty();
+
+            // Act
+            store.Clear();
+            var result = store.ApplyChanges();
+
+            // Assert
+            Assert.IsFalse(result);
+        }
+
+        [TestMethod]
         public void Clear_Should_ClearQueueAndStore()
         {
             // Arrange

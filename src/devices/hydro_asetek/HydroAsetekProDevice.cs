@@ -268,11 +268,19 @@ public sealed class HydroAsetekProDevice : DeviceBase
             return;
         }
 
-        SetPumpPower(_requestedChannelPower[PUMP_CHANNEL]);
-
-        for (var i = 0; i < _fanCount; i++)
+        try
         {
-            SetFanPower(i, _requestedChannelPower[i]);
+            SetPumpPower(_requestedChannelPower[PUMP_CHANNEL]);
+
+            for (var i = 0; i < _fanCount; i++)
+            {
+                SetFanPower(i, _requestedChannelPower[i]);
+            }
+        }
+        catch
+        {
+            _requestedChannelPower.MarkDirty();
+            throw;
         }
     }
 

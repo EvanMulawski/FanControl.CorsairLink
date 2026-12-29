@@ -174,9 +174,17 @@ public sealed class CommanderProDevice : DeviceBase
             return;
         }
 
-        foreach (var c in _requestedChannelPower.Channels)
+        try
         {
-            SetFanPower(c, _requestedChannelPower[c]);
+            foreach (var c in _requestedChannelPower.Channels)
+            {
+                SetFanPower(c, _requestedChannelPower[c]);
+            }
+        }
+        catch
+        {
+            _requestedChannelPower.MarkDirty();
+            throw;
         }
     }
 

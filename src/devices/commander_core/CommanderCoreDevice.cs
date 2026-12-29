@@ -290,7 +290,15 @@ public sealed class CommanderCoreDevice : DeviceBase
 
         var data = CommanderCoreDataWriter.CreateSoftwareSpeedFixedPercentData(channelSpeeds);
 
-        WriteToEndpoint(Endpoints.SoftwareSpeedFixedPercent, DataTypes.SoftwareSpeedFixedPercent, data);
+        try
+        {
+            WriteToEndpoint(Endpoints.SoftwareSpeedFixedPercent, DataTypes.SoftwareSpeedFixedPercent, data);
+        }
+        catch
+        {
+            _requestedChannelPower.MarkDirty();
+            throw;
+        }
     }
 
     private byte[] SendCommand(ReadOnlySpan<byte> command, ReadOnlySpan<byte> data = default, ReadOnlySpan<byte> waitForDataType = default)
@@ -379,6 +387,9 @@ public sealed class CommanderCoreDevice : DeviceBase
             {
                 throw;
             }
+
+            // the command that timed out is not sent again and may have been a speed write
+            _requestedChannelPower.MarkDirty();
         }
     }
 
@@ -394,6 +405,9 @@ public sealed class CommanderCoreDevice : DeviceBase
             {
                 throw;
             }
+
+            // the command that timed out is not sent again and may have been a speed write
+            _requestedChannelPower.MarkDirty();
         }
 
         if (CanLogDebug)

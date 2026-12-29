@@ -6,6 +6,7 @@ public sealed class ChannelTrackingStore
     private readonly Queue<(int Channel, byte Value)> _queue = new();
 
     private readonly object _lock = new();
+    private bool _dirty;
 
     public byte this[int key]
     {
@@ -26,7 +27,8 @@ public sealed class ChannelTrackingStore
     {
         lock (_lock)
         {
-            var dirty = false;
+            var dirty = _dirty;
+            _dirty = false;
 
             while (_queue.Count > 0)
             {
@@ -42,6 +44,18 @@ public sealed class ChannelTrackingStore
         }
     }
 
+    /// <summary>
+    /// Makes the next call to <see cref="ApplyChanges"/> return true even if no value has changed.
+    /// Has no effect if no values have been applied.
+    /// </summary>
+    public void MarkDirty()
+    {
+        lock (_lock)
+        {
+            _dirty = _store.Count > 0;
+        }
+    }
+
     public void Clear()
     {
         lock (_lock)
@@ -49,6 +63,7 @@ public sealed class ChannelTrackingStore
             while (_queue.Count > 0)
                 _queue.Dequeue();
             _store.Clear();
+            _dirty = false;
         }
     }
 

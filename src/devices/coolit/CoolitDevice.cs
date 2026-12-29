@@ -281,9 +281,17 @@ public sealed class CoolitDevice : DeviceBase
             return;
         }
 
-        foreach (var c in _requestedChannelPower.Channels)
+        try
         {
-            SetFanPower(c, _requestedChannelPower[c], setMode);
+            foreach (var c in _requestedChannelPower.Channels)
+            {
+                SetFanPower(c, _requestedChannelPower[c], setMode);
+            }
+        }
+        catch
+        {
+            _requestedChannelPower.MarkDirty();
+            throw;
         }
     }
 
