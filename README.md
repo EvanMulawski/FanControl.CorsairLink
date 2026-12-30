@@ -160,16 +160,37 @@ Don't see your device listed? Open an [issue](https://github.com/EvanMulawski/Fa
 > [!WARNING]
 > This plugin will not function correctly if Corsair iCUE and the "Corsair Service" service is running. These programs should be stopped before running Fan Control. Running [incompatible programs](#compatibility) that attempt to communicate with these devices while Fan Control is running is not a supported scenario.
 
-> [!WARNING]
-> All versions of this plugin prior to v1.7.0 require the .NET Framework build of Fan Control. Install Fan Control using the `FanControl_*_net_4_8.zip` release files or the `FanControl_*_net_4_8_Installer.exe` installer only.
+### Fan Control Version Compatibility
 
-> [!NOTE]
-> Support for the .NET build of Fan Control was added in v1.7.0-beta.1. Releases after v1.8.0 have a separate ZIP file for each build: `FanControl.CorsairLink-*_net48.zip` for the .NET Framework build of Fan Control and `FanControl.CorsairLink-*_net10_0.zip` for the .NET build. Choose the one that matches your Fan Control installation. From v1.7.0-beta.1 to v1.8.0, a single ZIP file contains both builds in its `net48` and `net8.0` directories.
+Fan Control is available as a .NET Framework build (`FanControl_*_net_4_8`) and a .NET build (`FanControl_*_net_10_0`, or `FanControl_*_net_8_0` for older versions). The plugin version must support the build you have installed.
 
-1. Download the ZIP file that matches your Fan Control installation from a [release](https://github.com/EvanMulawski/FanControl.CorsairLink/releases).
+| Plugin Version   | Fan Control .NET Framework 4.8 | Fan Control .NET 8              | Fan Control .NET 10              |
+| ---------------- | ------------------------------ | ------------------------------- | -------------------------------- |
+| v1.9.0 and above | ✅ V245+                       | ❌                              | ✅ V248+                         |
+| v1.8.x           | ✅ V245+                       | ✅ V245 - V248                  | ❌                               |
+| v1.7.x           | ✅                             | ✅                              | ❌                               |
+| v1.6.x and below | ✅                             | ❌                              | ❌                               |
+
+### Install v1.9.0 and Above
+
+1. Download the ZIP file that matches your Fan Control build from a [release](https://github.com/EvanMulawski/FanControl.CorsairLink/releases):
+   - .NET Framework 4.8: `FanControl.CorsairLink-*_net48.zip`
+   - .NET 10: `FanControl.CorsairLink-*_net10_0.zip`
+2. Unblock the downloaded ZIP file. (Right-click, Properties, check Unblock, OK)
+3. In Fan Control, open **Settings** and, under **Plugins**, select **Install plugin...**.
+4. Select the downloaded ZIP file.
+5. Restart Fan Control.
+
+The plugin may also be installed manually by exiting Fan Control, copying `FanControl.CorsairLink.dll` from the ZIP file to Fan Control's `Plugins` directory, and starting Fan Control.
+
+### Install v1.8.x and Below
+
+1. Download the ZIP file from a [release](https://github.com/EvanMulawski/FanControl.CorsairLink/releases).
 2. Unblock the downloaded ZIP file. (Right-click, Properties, check Unblock, OK)
 3. Exit Fan Control.
-4. Copy `FanControl.CorsairLink.dll` from the ZIP file to Fan Control's `Plugins` directory. For v1.7.0-beta.1 to v1.8.0, copy it from the `net48` or `net8.0` directory in the ZIP file. If the `Plugins` directory does not exist where the Fan Control program is located, create it.
+4. Copy `FanControl.CorsairLink.dll` from the ZIP file to Fan Control's `Plugins` directory. If the `Plugins` directory does not exist where the Fan Control program is located, create it. For v1.7.x to v1.8.x, the ZIP file contains two builds of the plugin:
+   - .NET Framework 4.8: copy from the `net48` directory
+   - .NET 8: copy from the `net8.0` directory
 5. Start Fan Control.
 
 ### SiUsbXpress Driver
