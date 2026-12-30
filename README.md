@@ -106,7 +106,7 @@ The unofficial CorsairLink plugin for [Fan Control](https://github.com/Rem0o/Fan
 
 7. The LibreHardwareMonitor "PSU (Corsair)" sensor source must be disabled in Fan Control's Sensor Settings.
 
-8. Requires driver installation and Windows 10/11 64-bit OS. See [instructions](#siusbxpress-driver) (also included in download).
+8. Requires driver installation and Windows 10/11 64-bit OS. See [instructions](#siusbxpress-driver).
 
 9. The default safety profile stored on the device may be overridden by setting the `FANCONTROL_CORSAIRLINK_HYDRO_ASETEK_PRO_SAFETY_PROFILE_OVERRIDE_ENABLED` [environment variable](#configuration) to `1` and restarting Fan Control. This will write a new safety profile to the device:
 
@@ -209,11 +209,14 @@ The plugin may also be installed manually by exiting Fan Control, copying `FanCo
 
 To install the driver:
 
-1. Ensure Fan Control is closed.
-2. Ensure `FanControl.CorsairLink.dll` has been copied to Fan Control's `Plugins` directory.
-3. Copy `SiUSBXp.dll` from the `Corsair-SiUsbXpress-Driver` directory to Fan Control's `Plugins` directory.
-4. Right-click the `CorsairSiUSBXp.inf` file in the `Corsair-SiUsbXpress-Driver` directory and select **Install**. (This is a signed driver shipped with Corsair iCUE.)
-5. Start Fan Control.
+1. Ensure the plugin has been [installed](#installation).
+2. Get the driver files:
+   - v1.9.0 and above: download `Corsair-SiUsbXpress-Driver.zip` from a [release](https://github.com/EvanMulawski/FanControl.CorsairLink/releases), unblock it (right-click, Properties, check Unblock, OK), and extract it.
+   - v1.8.x and below: use the `Corsair-SiUsbXpress-Driver` directory in the plugin ZIP file.
+3. Exit Fan Control.
+4. Copy `SiUSBXp.dll` from the driver files to Fan Control's `Plugins` directory.
+5. Right-click the `CorsairSiUSBXp.inf` file in the driver files and select **Install**. (This is a signed driver shipped with Corsair iCUE.)
+6. Start Fan Control.
 
 ## Configuration
 

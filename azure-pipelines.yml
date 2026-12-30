@@ -16,20 +16,9 @@ steps:
     inputs:
       secureFile: FanControl.Plugins.dll
 
-  - task: DownloadPipelineArtifact@2
-    displayName: Download driver package
-    inputs:
-      source: specific
-      project: 848c1ffc-4335-4654-b21c-1a9bf898cc09
-      pipeline: 2
-      runVersion: latest
-      artifact: Corsair-SiUsbXpress-Driver
-      path: $(Pipeline.Workspace)/driver
-
   - pwsh: >-
       ./build.ps1
       -Version '${{ parameters.version }}'
-      -DriverPackagePath '$(Pipeline.Workspace)/driver/Corsair-SiUsbXpress-Driver.zip'
       -PluginsLibraryPath '$(fanControlPlugins.secureFilePath)'
     displayName: Build, test and package
 

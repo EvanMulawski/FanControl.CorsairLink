@@ -10,9 +10,6 @@ Creates one zip per target framework in artifacts/packages, such as FanControl.C
 .PARAMETER Version
 Plugin version: v followed by a SemVer 2 version, such as v1.8.0 or v1.8.0-beta.1. If omitted, LOCAL is used.
 
-.PARAMETER DriverPackagePath
-Path to Corsair-SiUsbXpress-Driver.zip. If omitted, the packages do not contain the driver.
-
 .PARAMETER PluginsLibraryPath
 Path to FanControl.Plugins.dll. If omitted, the copy in ref is used.
 
@@ -20,7 +17,7 @@ Path to FanControl.Plugins.dll. If omitted, the copy in ref is used.
 ./build.ps1
 
 .EXAMPLE
-./build.ps1 -Version v1.8.0 -DriverPackagePath C:\Downloads\Corsair-SiUsbXpress-Driver.zip
+./build.ps1 -Version v1.8.0
 #>
 [CmdletBinding()]
 param(
@@ -30,9 +27,6 @@ param(
         Options = 'None',
         ErrorMessage = "'{0}' is not a valid version. Use v followed by a SemVer 2 version, such as v1.8.0 or v1.8.0-beta.1.")]
     [string] $Version = 'LOCAL',
-
-    [ValidateScript({ Test-Path $_ -PathType Leaf })]
-    [string] $DriverPackagePath,
 
     [ValidateScript({ Test-Path $_ -PathType Leaf })]
     [string] $PluginsLibraryPath
@@ -69,10 +63,6 @@ finally {
     Pop-Location
 }
 
-if (-not $DriverPackagePath) {
-    Write-Warning 'The packages do not contain the driver because DriverPackagePath was not given.'
-}
-
 # Create one package for each target framework.
 New-Item $packages -ItemType Directory | Out-Null
 foreach ($dll in Get-ChildItem "$pluginOutput/*/FanControl.CorsairLink.merged.dll") {
@@ -80,11 +70,8 @@ foreach ($dll in Get-ChildItem "$pluginOutput/*/FanControl.CorsairLink.merged.dl
     $content = "$artifacts/staging/$target"
     New-Item $content -ItemType Directory | Out-Null
     Copy-Item $dll.FullName "$content/FanControl.CorsairLink.dll"
-    if ($DriverPackagePath) {
-        Expand-Archive $DriverPackagePath "$content/Corsair-SiUsbXpress-Driver"
-    }
 
     $zip = "$packages/FanControl.CorsairLink-${Version}_$($target.Replace('.', '_')).zip"
-    Compress-Archive "$content/*" $zip
+    Compress-Archive "$content/FanControl.CorsairLink.dll" $zip
     Get-Item $zip
 }
